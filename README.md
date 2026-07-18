@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Fomi — AI Content Studio (Task A)
 
-## Getting Started
+Production-quality frontend implementation of the **Fomi** AI content generation workspace. Built as a responsive Next.js app with mock generation APIs, polished interactions, and accessibility baked in.
 
-First, run the development server:
+## Stack
+
+- **Next.js 16** (App Router)
+- **JavaScript**
+- **Tailwind CSS v4** + **CSS Modules**
+- **lucide-react** icons
+- Mock API routes (`/api/generate`, `/api/history`)
+
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+```bash
+npm run build
+npm start
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project structure
 
-## Learn More
+```
+src/
+  app/                 # App Router pages + API routes
+  components/
+    layout/            # Navbar, HistoryStrip
+    controls/          # ControlPanel (prompt, settings, accordions)
+    results/           # Results workspace grid
+  data/                # Mock data + JSON
+  hooks/               # useGenerate
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Features
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Image / Video mode toggle
+- Prompt-driven generation via mocked API (realistic latency + loading skeletons)
+- History strip with horizontal scroll
+- Aspect ratio, model, count, advanced settings & styles
+- Dark mode toggle
+- Responsive layout for mobile → large desktop
+- `next/image`, keyboard shortcut (`Ctrl/⌘ + Enter`), focus states, alt text
 
 ## Deploy on Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Push this folder to a GitHub repository
+2. Import the repo in [Vercel](https://vercel.com/new)
+3. Framework preset: **Next.js** (auto-detected)
+4. Deploy
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Or with the CLI:
+
+```bash
+npx vercel
+```
+
+## Design notes
+
+Palette and layout follow the provided mockup (`#F9F7F5` background, `#F2EAE5` panel, `#E59882` accent) with minor interaction polish (hover lifts, accordion motion, progress feedback).

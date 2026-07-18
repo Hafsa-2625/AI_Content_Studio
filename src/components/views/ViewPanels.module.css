@@ -1,0 +1,281 @@
+.panel {
+  width: 100%;
+  min-height: 28rem;
+  animation: fade-up 0.35s ease both;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.15rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.2rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.title {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.ghostBtn {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.55rem 0.95rem;
+  background: var(--bg-elevated);
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: color 0.2s ease, transform 0.15s ease;
+}
+
+.ghostBtn:hover {
+  color: var(--text);
+  transform: translateY(-1px);
+}
+
+.editLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(240px, 0.85fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.preview {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  max-height: min(70vh, 640px);
+  border-radius: 1.25rem;
+  overflow: hidden;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.previewImage {
+  object-fit: cover;
+}
+
+.emptyHint {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 1.5rem;
+  color: var(--text-soft);
+  text-align: center;
+}
+
+.tools {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1rem;
+  border-radius: 1.25rem;
+  background: var(--panel);
+}
+
+.toolsLabel {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.toolGrid {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.toolCard {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  width: 100%;
+  padding: 0.75rem 0.85rem;
+  border: 0;
+  border-radius: 0.9rem;
+  background: var(--bg-elevated);
+  color: var(--text);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: transform 0.15s ease, background 0.2s ease;
+}
+
+.toolCard:hover {
+  transform: translateY(-1px);
+  background: color-mix(in srgb, var(--bg-elevated) 88%, var(--accent));
+}
+
+.toolCard span {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.toolCard strong {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.toolCard small {
+  color: var(--text-soft);
+  font-size: 0.72rem;
+}
+
+.noteField {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.noteField textarea {
+  width: 100%;
+  padding: 0.75rem 0.85rem;
+  border: 0;
+  border-radius: 0.9rem;
+  resize: vertical;
+  background: var(--bg-elevated);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  box-shadow: var(--shadow);
+}
+
+.noteField textarea:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.primaryBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  width: 100%;
+  padding: 0.7rem 1rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(229, 152, 130, 0.35);
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.primaryBtn:hover {
+  background: var(--accent-hover);
+}
+
+.primaryBtn:active {
+  transform: scale(0.98);
+}
+
+.libraryGrid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.libThumb {
+  position: relative;
+  aspect-ratio: 1;
+  border: 0;
+  border-radius: 0.9rem;
+  overflow: hidden;
+  padding: 0;
+  background: var(--panel);
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s ease;
+}
+
+.libThumb:hover {
+  transform: translateY(-2px);
+}
+
+.libImage {
+  object-fit: cover;
+}
+
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(28, 25, 23, 0.35);
+  backdrop-filter: blur(4px);
+  animation: fade-up 0.2s ease both;
+}
+
+.modal {
+  width: min(420px, 100%);
+  padding: 1.35rem 1.4rem;
+  border-radius: 1.25rem;
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow);
+  color: var(--text);
+}
+
+.modal h2 {
+  margin: 0 0 0.55rem;
+  font-size: 1.15rem;
+}
+
+.modal p {
+  margin: 0 0 1.1rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.modal a {
+  color: var(--accent-hover);
+}
+
+@media (max-width: 900px) {
+  .editLayout {
+    grid-template-columns: 1fr;
+  }
+
+  .preview {
+    max-height: none;
+    aspect-ratio: 4 / 5;
+  }
+
+  .libraryGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .libraryGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .header {
+    flex-direction: column;
+  }
+}

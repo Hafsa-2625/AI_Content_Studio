@@ -1,0 +1,134 @@
+.wrap {
+  width: 100%;
+  padding: 0.35rem 1.5rem 0.65rem;
+  box-sizing: border-box;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  border-radius: 1.15rem;
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow);
+}
+
+.historyCard {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.2rem;
+  min-width: 4.75rem;
+  padding: 0.15rem 0.35rem 0.15rem 0.45rem;
+}
+
+.title {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+
+.viewAll {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-soft);
+  font: inherit;
+  font-size: 0.7rem;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.viewAll:hover {
+  color: var(--accent);
+}
+
+.scroller {
+  flex: 1 1 auto;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+  min-width: 0;
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.thumb,
+.thumbButton {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 0.7rem;
+  overflow: hidden;
+}
+
+.thumbButton {
+  padding: 0;
+  border: 2px solid transparent;
+  background: var(--panel);
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.thumbButton:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.thumbSelected {
+  border-color: var(--accent);
+}
+
+.thumbImage {
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.thumbButton:hover .thumbImage {
+  transform: scale(1.06);
+}
+
+@media (max-width: 900px) {
+  .wrap {
+    padding: 0.25rem 1rem 0.55rem;
+  }
+
+  .scroller {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .thumb,
+  .thumbButton {
+    flex: 0 0 auto;
+    width: 4.1rem;
+    min-width: 4.1rem;
+    height: 4.1rem;
+    aspect-ratio: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .wrap {
+    padding: 0.2rem 0.85rem 0.45rem;
+  }
+
+  .thumb,
+  .thumbButton {
+    width: 3.7rem;
+    min-width: 3.7rem;
+    height: 3.7rem;
+  }
+}

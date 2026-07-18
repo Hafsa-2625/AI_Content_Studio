@@ -1,26 +1,194 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #faf7f2;
+  --bg-elevated: #ffffff;
+  --panel: #f3e8e1;
+  --panel-deep: #eadcd3;
+  --prompt-card: #f7efe9;
+  --accent: #e59882;
+  --accent-hover: #d9866e;
+  --accent-soft: rgba(229, 152, 130, 0.18);
+  --text: #1c1917;
+  --text-muted: #5c5650;
+  --text-soft: #9a918a;
+  --border: rgba(28, 25, 23, 0.06);
+  --shadow: 0 1px 2px rgba(40, 30, 20, 0.03), 0 6px 18px rgba(40, 30, 20, 0.04);
+  --radius-lg: 1.35rem;
+  --radius-md: 1rem;
+  --radius-sm: 0.75rem;
+}
+
+[data-theme="dark"] {
+  --bg: #161412;
+  --bg-elevated: #221f1c;
+  --panel: #2a2622;
+  --panel-deep: #322e29;
+  --prompt-card: #2e2924;
+  --accent: #e59882;
+  --accent-hover: #f0ab97;
+  --accent-soft: rgba(229, 152, 130, 0.22);
+  --text: #f5f0eb;
+  --text-muted: #b0a69c;
+  --text-soft: #7d746c;
+  --border: rgba(255, 255, 255, 0.08);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.2), 0 8px 24px rgba(0, 0, 0, 0.28);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-panel: var(--panel);
+  --color-panel-deep: var(--panel-deep);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-text-soft: var(--text-soft);
+  --color-border: var(--border);
+  --font-sans: var(--font-sans);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent) transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border-radius: 999px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.45s ease both;
+}
+
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--panel) 0%,
+    var(--bg-elevated) 50%,
+    var(--panel) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease infinite;
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 1.6s ease infinite;
+}
+
+.stagger > * {
+  animation: fade-up 0.5s ease both;
+}
+
+.stagger > *:nth-child(1) {
+  animation-delay: 0.03s;
+}
+.stagger > *:nth-child(2) {
+  animation-delay: 0.06s;
+}
+.stagger > *:nth-child(3) {
+  animation-delay: 0.09s;
+}
+.stagger > *:nth-child(4) {
+  animation-delay: 0.12s;
+}
+.stagger > *:nth-child(5) {
+  animation-delay: 0.15s;
+}
+.stagger > *:nth-child(6) {
+  animation-delay: 0.18s;
+}
+.stagger > *:nth-child(7) {
+  animation-delay: 0.21s;
+}
+.stagger > *:nth-child(8) {
+  animation-delay: 0.24s;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
